@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+{% block title %}Mega ofertas Especiales{% endblock %}
+{% block body %}
+   
+    <section class="offers-hero">
+        <div class="container">
+            <h1>🔥 <span class="highlight">MEGA OFERTAS</span> 🔥</h1>
+            <p>¡Descuentos increíbles por tiempo limitado! No te pierdas estas oportunidades únicas</p>
+            
+            <div class="countdown-timer">
+                <div class="timer-title">⏰ Oferta termina en:</div>
+                <div class="timer-display">
+                    <div class="timer-unit">
+                        <span class="timer-number" id="days">02</span>
+                        <span class="timer-label">Días</span>
+                    </div>
+                    <div class="timer-unit">
+                        <span class="timer-number" id="hours">15</span>
+                        <span class="timer-label">Horas</span>
+                    </div>
+                    <div class="timer-unit">
+                        <span class="timer-number" id="minutes">30</span>
+                        <span class="timer-label">Minutos</span>
+                    </div>
+                    <div class="timer-unit">
+                        <span class="timer-number" id="seconds">45</span>
+                        <span class="timer-label">Segundos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="flash-deals">
+        <div class="container">
+            <h2 class="section-title flash-title">⚡ Ofertas Flash ⚡</h2>
+            <div class="deals-grid">
+                <div class="deal-card">
+                    <div class="discount-badge">-60%</div>
+                    <div class="product-icon">💻</div>
+                    <h3>Laptop Gaming Extreme</h3>
+                    <p>RTX 4070, Intel i7, 32GB RAM, SSD 1TB</p>
+                    <div class="stock-indicator">
+                        <div class="stock-text">¡Solo quedan 3 unidades!</div>
+                        <div class="stock-bar">
+                            <div class="stock-fill" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    <div class="price-section">
+                        <span class="original-price">$2,499</span>
+                        <span class="sale-price">$999</span>
+                        <div class="savings">¡Ahorras $1,500!</div>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Laptop Gaming Extreme', 999)">🛒 Comprar Ahora</button>
+                </div>
+
+                <div class="deal-card">
+                    <div class="discount-badge">-45%</div>
+                    <div class="product-icon">📱</div>
+                    <h3>iPhone 15 Pro Max</h3>
+                    <p>256GB, Titanio Natural, Cámara 48MP</p>
+                    <div class="stock-indicator">
+                        <div class="stock-text">¡Solo quedan 7 unidades!</div>
+                        <div class="stock-bar">
+                            <div class="stock-fill" style="width: 35%"></div>
+                        </div>
+                    </div>
+                    <div class="price-section">
+                        <span class="original-price">$1,199</span>
+                        <span class="sale-price">$659</span>
+                        <div class="savings">¡Ahorras $540!</div>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('iPhone 15 Pro Max', 659)">🛒 Comprar Ahora</button>
+                </div>
+
+                <div class="deal-card">
+                    <div class="discount-badge">-70%</div>
+                    <div class="product-icon">🎧</div>
+                    <h3>AirPods Pro 2</h3>
+                    <p>Cancelación de ruido adaptativa, Chip H2</p>
+                    <div class="stock-indicator">
+                        <div class="stock-text">¡Solo quedan 12 unidades!</div>
+                        <div class="stock-bar">
+                            <div class="stock-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="price-section">
+                        <span class="original-price">$249</span>
+                        <span class="sale-price">$75</span>
+                        <div class="savings">¡Ahorras $174!</div>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('AirPods Pro 2', 75)">🛒 Comprar Ahora</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="weekly-deals">
+        <div class="container">
+            <h2 class="section-title weekly-title">📅 Ofertas de la Semana</h2>
+            <div class="deals-grid">
+                <div class="deal-card">
+                    <div class="discount-badge">-35%</div>
+                    <div class="product-icon">🖥️</div>
+                    <h3>Monitor 4K Samsung</h3>
+                    <p>32", HDR10+, 144Hz, USB-C</p>
+                    <div class="price-section">
+                        <span class="original-price">$699</span>
+                        <span class="sale-price">$454</span>
+                        <div class="savings">¡Ahorras $245!</div>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Monitor 4K Samsung', 454)">🛒 Agregar al Carrito</button>
+                </div>
+
+                <div class="deal-card">
+                    <div class="discount-badge">-50%</div>
+                    <div class="product-icon">⌚</div>
+                    <h3>Apple Watch Series 9</h3>
+                    <p>45mm, GPS + Cellular, Titanio</p>
+                    <div class="price-section">
+                        <span class="original-price">$799</span>
+                        <span class="sale-price">$399</span>
+                        <div class="savings">¡Ahorras $400!</div>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Apple Watch Series 9', 399)">🛒 Agregar al Carrito</button>
+                </div>
+
+                <div class="deal-card">
+                    <div class="discount-badge">-40%</div>
+                    <div class="product-icon">🎮</div>
+                    <h3>PlayStation 5 Slim</h3>
+                    <p>1TB SSD, Control DualSense incluido</p>
+                    <div class="price-section">
+                        <span class="original-price">$499</span>
+                        <span class="sale-price">$299</span>
+                        <div class="savings">¡Ahorras $200!</div>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('PlayStation 5 Slim', 299)">🛒 Agregar al Carrito</button>
+                </div>
+
+                <div class="deal-card">
+                    <div class="discount-badge">-55%</div>
+                    <div class="product-icon">⌨️</div>
+                    <h3>Teclado Mecánico RGB</h3>
+                    <p>Cherry MX Blue, Retroiluminación RGB</p>
+                    <div class="price-section">
+                        <span class="original-price">$179</span>
+                        <span class="sale-price">$80</span>
+                        <div class="savings">¡Ahorras $99!</div>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Teclado Mecánico RGB', 80)">🛒 Agregar al Carrito</button>
+                </div>
+
+                <div class="deal-card">
+                    <div class="discount-badge">-30%</div>
+                    <div class="product-icon">📷</div>
+                    <h3>Cámara Canon EOS R6</h3>
+                    <p>Full Frame, 4K Video, Estabilización</p>
+                    <div class="price-section">
+                        <span class="original-price">$2,499</span>
+                        <span class="sale-price">$1,749</span>
+                        <div class="savings">¡Ahorras $750!</div>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Cámara Canon EOS R6', 1749)">🛒 Agregar al Carrito</button>
+                </div>
+
+                <div class="deal-card">
+                    <div class="discount-badge">-65%</div>
+                    <div class="product-icon">🔊</div>
+                    <h3>Altavoz Bluetooth JBL</h3>
+                    <p>Resistente al agua, 20h batería</p>
+                    <div class="price-section">
+                        <span class="original-price">$149</span>
+                        <span class="sale-price">$52</span>
+                        <div class="savings">¡Ahorras $97!</div>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Altavoz Bluetooth JBL', 52)">🛒 Agregar al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2>📧 ¡No te pierdas ninguna oferta!</h2>
+            <p>Suscríbete a nuestro newsletter y recibe ofertas exclusivas directamente en tu email</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" class="newsletter-input" placeholder="Tu email aquí..." required>
+                <button type="submit" class="newsletter-btn">Suscribirse</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        let cart = [];
+        let cartCount = 0;
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const endTime = now + (2 * 24 * 60 * 60 * 1000) + (15 * 60 * 60 * 1000) + (30 * 60 * 1000) + (45 * 1000);
+            
+            const distance = endTime - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            
+            showNotification(`${productName} agregado al carrito por $${price}`);
+        }
+
+        function toggleCart() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            let cartItems = cart.map(item => `${item.name} - $${item.price}`).join('\n');
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            
+            alert(`🛒 Carrito de Compras:\n\n${cartItems}\n\nTotal: $${total}\n\n¡Increíbles ahorros!`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+                z-index: 10000;
+                font-weight: 600;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+            `;
+            notification.innerHTML = `✅ ${message}`;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 4000);
+        }
+
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            showNotification(`¡Suscripción exitosa! Recibirás ofertas en ${email}`);
+            event.target.reset();
+        }
+
+        // Animate stock bars on scroll
+        function animateStockBars() {
+            const stockBars = document.querySelectorAll('.stock-fill');
+            stockBars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    bar.style.animation = 'fillBar 2s ease-out';
+                }
+            });
+        }
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fillBar {
+                from { width: 0%; }
+                to { width: var(--target-width, 50%); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        window.addEventListener('scroll', animateStockBars);
+        animateStockBars(); // Run on load
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98023404e7cf6c18',t:'MTc1ODA0NDk5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+
+{% endblock %}

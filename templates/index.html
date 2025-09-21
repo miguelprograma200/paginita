@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}TechStore - Tecnología Premium{% endblock %}
+{% block body %}
+
+<!-- Hero Section -->
+<section id="inicio" class="hero">
+    <div class="container">
+        <h1>Tecnología que <span class="highlight">Transforma</span></h1>
+        <p>Descubre los últimos productos tecnológicos con la mejor calidad y precios increíbles. Tu futuro digital
+            comienza aquí.</p>
+        <div class="hero-buttons">
+            <a href="#productos" class="btn btn-primary">Ver Productos</a>
+            <a href="#ofertas" class="btn btn-secondary">Ofertas Especiales</a>
+        </div>
+    </div>
+</section>
+
+<!-- Productos Destacados -->
+<section id="productos" class="products">
+    <div class="container">
+        <div class="section-header">
+            <h2>Productos Destacados</h2>
+            <p>Los mejores productos seleccionados especialmente para ti</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Producto 1 -->
+            <div class="product-card">
+                <div class="product-image"><img src="{{url_for('static', filename='images/')}}" alt=""></div>
+                <div class="product-info">
+                    <h3>Portatil Gamer de Alto rendimiento</h3>
+                    <p>Potencia profesional con diseño ultradelgado. Perfecta para trabajo y entretenimiento.</p>
+                    <div class="product-footer">
+                        <div class="price">
+                            <span class="price-current">$1,299</span>
+                            <span class="price-old">$1,599</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCart('Laptop Pro X1')">Comprar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card">
+                <div class="product-image">📱</div>
+                <div class="product-info">
+                    <h3>Smartphone Elite</h3>
+                    <p>Cámara profesional y rendimiento excepcional en un diseño elegante.</p>
+                    <div class="product-footer">
+                        <div class="price">
+                            <span class="price-current">$899</span>
+                            <span class="price-old">$1,099</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCart('Smartphone Elite')">Comprar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card">
+                <div class="product-image">🎧</div>
+                <div class="product-info">
+                    <h3>Auriculares Pro</h3>
+                    <p>Sonido de alta fidelidad con cancelación de ruido activa.</p>
+                    <div class="product-footer">
+                        <div class="price">
+                            <span class="price-current">$299</span>
+                            <span class="price-old">$399</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCart('Auriculares Pro')">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ofertas Especiales -->
+<section id="ofertas" class="flash-sale">
+    <div class="container">
+        <div class="flash-banner">
+            <h2>🔥 Oferta Flash</h2>
+            <p>¡Solo por tiempo limitado! Hasta 50% de descuento en productos seleccionados</p>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">12</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">34</span>
+                    <span class="countdown-label">Minutos</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">56</span>
+                    <span class="countdown-label">Segundos</span>
+                </div>
+            </div>
+            <button class="btn" style="background: white; color: #ef4444; font-weight: bold;">Ver Ofertas Flash</button>
+        </div>
+    </div>
+</section>
+
+<!-- Características -->
+<section class="features">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon shipping">🚚</div>
+                <h3>Envío Gratis</h3>
+                <p>Envío gratuito en compras superiores a $500</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon security">🔒</div>
+                <h3>Compra Segura</h3>
+                <p>Tus datos están protegidos con encriptación SSL</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon warranty">🎯</div>
+                <h3>Garantía Total</h3>
+                <p>2 años de garantía en todos nuestros productos</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+    <div class="container">
+        <h2>Mantente Actualizado</h2>
+        <p>Recibe las mejores ofertas y novedades directamente en tu email</p>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+            <input type="email" placeholder="Tu email aquí..." required>
+            <button type="submit" class="btn btn-primary">Suscribirse</button>
+        </form>
+    </div>
+</section>
+
+
+<script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'97e0924200ba25b8',t:'MTc1NzY5MjMzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+
+
+{% endblock %}

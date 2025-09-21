@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}Contacto - Tecnología Premium{% endblock %}
+{% block body %}
+    
+    <section class="contact-hero">
+        <div class="container">
+            <h1>📞 <span class="highlight">Contáctanos</span></h1>
+            <p>Estamos aquí para ayudarte. Ponte en contacto con nuestro equipo de expertos en tecnología</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h2 class="form-title">Envíanos un mensaje</h2>
+                    <form onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Nombre completo *</label>
+                            <input type="text" id="name" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email *</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Teléfono</label>
+                            <input type="tel" id="phone" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Asunto *</label>
+                            <select id="subject" class="form-select" required>
+                                <option value="">Selecciona un asunto</option>
+                                <option value="soporte">Soporte técnico</option>
+                                <option value="ventas">Consulta de ventas</option>
+                                <option value="garantia">Garantía y devoluciones</option>
+                                <option value="sugerencia">Sugerencias</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="message">Mensaje *</label>
+                            <textarea id="message" class="form-textarea" placeholder="Cuéntanos cómo podemos ayudarte..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">📧 Enviar mensaje</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <div class="info-content">
+                            <h3>Dirección</h3>
+                            <p>Av. Tecnología 123<br>Ciudad Tech, CP 12345<br>México</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">📞</div>
+                        <div class="info-content">
+                            <h3>Teléfono</h3>
+                            <p>+52 (55) 1234-5678<br>Lun - Vie: 9:00 AM - 7:00 PM<br>Sáb: 10:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">📧</div>
+                        <div class="info-content">
+                            <h3>Email</h3>
+                            <p>info@techstore.com<br>soporte@techstore.com<br>ventas@techstore.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">💬</div>
+                        <div class="info-content">
+                            <h3>Chat en vivo</h3>
+                            <p>Disponible 24/7<br>Respuesta inmediata<br>Soporte especializado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">🗺️ Nuestra ubicación</h2>
+            <div class="map-container">
+                <div class="interactive-map" onclick="openMap()">
+                    <div class="map-marker">📍 TechStore</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hours-section">
+        <div class="container">
+            <h2 class="section-title">🕒 Horarios de atención</h2>
+            <div class="hours-grid">
+                <div class="hours-card">
+                    <h3>🏪 Tienda física</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">Lunes - Viernes</span><span class="time">9:00 AM - 7:00 PM</span></li>
+                        <li><span class="day">Sábado</span><span class="time">10:00 AM - 4:00 PM</span></li>
+                        <li><span class="day">Domingo</span><span class="time">Cerrado</span></li>
+                    </ul>
+                </div>
+                
+                <div class="hours-card">
+                    <h3>📞 Soporte telefónico</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">Lunes - Viernes</span><span class="time">8:00 AM - 8:00 PM</span></li>
+                        <li><span class="day">Sábado</span><span class="time">9:00 AM - 5:00 PM</span></li>
+                        <li><span class="day">Domingo</span><span class="time">10:00 AM - 2:00 PM</span></li>
+                    </ul>
+                </div>
+                
+                <div class="hours-card">
+                    <h3>💬 Chat en línea</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">Todos los días</span><span class="time">24/7</span></li>
+                        <li><span class="day">Respuesta promedio</span><span class="time">< 2 minutos</span></li>
+                        <li><span class="day">Idiomas</span><span class="time">ES / EN</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">❓ Preguntas frecuentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        ¿Cuál es el tiempo de entrega?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ofrecemos entrega gratuita en 24-48 horas para la Ciudad de México y área metropolitana. Para otras ciudades, el tiempo de entrega es de 3-5 días hábiles.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        ¿Qué garantía tienen los productos?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Todos nuestros productos cuentan con garantía del fabricante. Además, ofrecemos 30 días de garantía de satisfacción: si no estás completamente satisfecho, puedes devolver el producto.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        ¿Aceptan devoluciones?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sí, aceptamos devoluciones dentro de los primeros 30 días después de la compra. El producto debe estar en condiciones originales con todos sus accesorios y empaques.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        ¿Qué métodos de pago aceptan?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Aceptamos tarjetas de crédito y débito (Visa, MasterCard, American Express), PayPal, transferencias bancarias y pagos en efectivo en tienda física.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        ¿Ofrecen soporte técnico?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sí, contamos con un equipo de soporte técnico especializado disponible por teléfono, chat y email. También ofrecemos servicio técnico en nuestra tienda física.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

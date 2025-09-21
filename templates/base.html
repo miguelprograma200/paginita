@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%block title%} {% endblock %}  </title>
+    <link rel="stylesheet" href=" {{ url_for('static', filename='estilos.css' )}} ">
+    <link rel="icon" href=" {{ url_for('static', filename='./images/favicon.png' )}} ">
+</head>
+<body>
+   
+  <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">T</div>
+                <span class="logo-text">TechStore</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+                <li><a href="{{ url_for('productos') }}">Productos</a></li>
+                <li><a href="{{ url_for('ofertas') }}">Ofertas</a></li>
+                <li><a href="{{ url_for('contacto') }}">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn">
+                    🛒
+                    <span class="cart-count">3</span>
+                </button>
+                <a href="#" class="btn btn-primary">Iniciar Sesión</a>
+            </div>
+        </nav>
+    </header>
+
+ <main>
+{% block body%}
+
+
+{% endblock %}
+ </main>   
+
+<!-- Pie de pagina -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">T</div>
+                        <span class="logo-text">TechStore</span>
+                    </div>
+                    <p style="color: #d1d5db; margin-top: 1rem;">Tu tienda de tecnología de confianza desde 2020.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#">Laptops</a></li>
+                        <li><a href="#">Smartphones</a></li>
+                        <li><a href="#">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Soporte</h4>
+                    <ul>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Garantías</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p style="color: #d1d5db; margin-bottom: 0.5rem;">📧 info@techstore.com</p>
+                    <p style="color: #d1d5db; margin-bottom: 0.5rem;">📞 +1 (555) 123-4567</p>
+                    <p style="color: #d1d5db;">📍 123 Tech Street, Digital City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+<script src="{{url_for('static', filename='scrips.js' )}}"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e0a1fd86ee31d1',t:'MTc1NzY5Mjk4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}TechStore - Tecnología Premium{% endblock %}
+{% block body %}
+    
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Catálogo de Productos</h1>
+            <p>Descubre nuestra amplia selección de productos tecnológicos</p>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filters-left">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Buscar productos..." onkeyup="filterProducts()">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Categoría:</label>
+                        <select id="categoryFilter" onchange="filterProducts()">
+                            <option value="">Todas</option>
+                            <option value="laptops">Laptops</option>
+                            <option value="smartphones">Smartphones</option>
+                            <option value="audio">Audio</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="accesorios">Accesorios</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Ordenar por:</label>
+                        <select id="sortFilter" onchange="sortProducts()">
+                            <option value="name">Nombre</option>
+                            <option value="price-low">Precio: Menor a Mayor</option>
+                            <option value="price-high">Precio: Mayor a Menor</option>
+                            <option value="rating">Mejor Valorados</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="results-info">
+                    <span id="resultsCount">12 productos encontrados</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se generarán dinámicamente -->
+            </div>
+            
+            <div class="pagination" id="pagination">
+                <button onclick="changePage(-1)">← Anterior</button>
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button onclick="changePage(1)">Siguiente →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Carrito de Compras</h3>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div id="cartItems">
+                <p style="text-align: center; color: #6b7280;">Tu carrito está vacío</p>
+            </div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                Total: $0
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="checkout()">
+                Proceder al Pago
+            </button>
+        </div>
+    </div>
+
+{% endblock %}
